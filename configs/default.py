@@ -23,9 +23,9 @@ class Config:
 
     # 损失权重(warm-up: 从 0 线性/阶梯升到目标值)
     w_recon: float = 1.0
-    w_consistency: float = 0.1
+    w_contrast: float = 0.1
     w_entropy: float = 0.01
-    warmup_epochs: int = 20
+    warmup_epochs: int = 30
 
     # 输出
     out_dir: str = "../results"
