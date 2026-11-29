@@ -4,8 +4,8 @@
 class Config:
     # 数据集
     dataset: str = "MSRC"          # 链路调试先用 MSRC, 正式结果用 BDGP
-    data_root: str = "../../data"  # 相对 scripts/ 的路径, 按实际数据位置改
-    n_views: int = 2
+    data_root: str = "E:/VS_code_source/Clustering_Research/data"
+    n_views: int = 4
 
     # 网络
     latent_dim: int = 64           # 各视图统一到的隐变量维度
