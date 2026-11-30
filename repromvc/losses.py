@@ -25,12 +25,14 @@ def consistency_loss(probs, fused, eps=1e-8):
         total = total + (p * (torch.log(p + eps) - torch.log(fused + eps))).sum(-1).mean()
     return total
 
+
 def dec_target(fused):
     """由融合概率构造锐化目标分布 q。"""
     f = fused.sum(dim=0)                     # (K,) 每个簇的总概率(频率)
     num = fused ** 2 / (f + 1e-8)            # 平方放大置信度 + 频率归一化
     q = num / num.sum(dim=1, keepdim=True)   # 行归一化, 仍是概率
     return q
+
 
 def dec_loss(fused):
     q = dec_target(fused).detach()           # q 作为固定目标, 不参与这条路径的梯度
@@ -65,6 +67,7 @@ def cross_view_contrastive(probs, temperature=1.0):
     mean_log_pos = -(pos_mask * log_prob).sum(1) / (pos_mask.sum(1) + 1e-12)
     return mean_log_pos.mean()
 
-def total_loss(recon, contrast, bal, w_contrast, w_bal, scale):
+
+def total_loss(recon, contrast, bal, dec, w_contrast, w_bal, w_dec, scale):
     """只负责加权组合, 不做记录。scale 是 warm-up 系数, 0~1。"""
-    return recon + scale * (w_contrast * contrast + w_bal * bal)
+    return recon + scale * (w_contrast * contrast + w_bal * bal + w_dec * dec)

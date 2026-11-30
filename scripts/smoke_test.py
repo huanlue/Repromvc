@@ -21,6 +21,8 @@ from repromvc.data import load_mat, MultiViewData
 from repromvc.models import MLPEncoder, MLPDecoder
 from repromvc.losses import recon_loss
 
+from repromvc.utils import set_seed
+
 def check(name, ok):
     print(f"  [{'OK' if ok else 'FAIL'}] {name}")
     return ok
@@ -28,6 +30,7 @@ def check(name, ok):
 def main():
     cfg = Config
     torch.manual_seed(cfg.seed)
+    set_seed(cfg.seed)  # 设置全局种子
 
     views, labels = load_mat(cfg.dataset, cfg.data_root)
     mv = MultiViewData(views, labels).standardize()

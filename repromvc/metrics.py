@@ -3,6 +3,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import normalized_mutual_info_score
 
+
 def accuracy(pred, y):
     """ACC: 用匈牙利算法找预测簇和真实标签的最优一对一匹配。"""
     K = len(np.unique(y))
